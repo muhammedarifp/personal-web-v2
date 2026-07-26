@@ -20,10 +20,10 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="font-hand mb-2 flex items-center gap-2 text-xl text-ink-soft"
+          className="font-hand mb-2 flex items-start gap-2 text-xl text-ink-soft sm:items-center"
         >
-          <StarDoodle className="h-5 w-5 text-yellow" />
-          hey, you found my corner of the internet
+          <StarDoodle className="mt-1 h-5 w-5 shrink-0 text-yellow sm:mt-0" />
+          <span className="min-w-0">hey, you found my corner of the internet</span>
         </motion.p>
 
         <motion.h1

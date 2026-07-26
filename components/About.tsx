@@ -76,9 +76,11 @@ export default function About() {
           transition={{ delay: 0.25 }}
           className="paper-card mt-12 -rotate-1 p-6 sm:p-8"
         >
-          <p className="font-hand mb-6 flex items-center gap-2 text-2xl text-ink">
-            <TargetIcon className="h-6 w-6 text-red" />
-            Character stat sheet — Level: Perpetually Debugging
+          <p className="font-hand mb-6 flex items-start gap-2 text-xl text-ink sm:items-center sm:text-2xl">
+            <TargetIcon className="mt-1 h-6 w-6 shrink-0 text-red sm:mt-0" />
+            <span className="min-w-0">
+              Character stat sheet — Level: Perpetually Debugging
+            </span>
           </p>
           <div className="grid gap-5 sm:grid-cols-2">
             {STATS.map((stat, i) => (
@@ -113,9 +115,11 @@ export default function About() {
           transition={{ delay: 0.3 }}
           className="mt-10 flex flex-col items-start gap-4 border-2 border-dashed border-ink/50 p-6 sm:p-8"
         >
-          <p className="flex items-center gap-2 font-semibold text-ink">
-            <GhostFaceIcon className="h-6 w-6 text-blue" />
-            Press the button. Learn a fact. Regret nothing.
+          <p className="flex items-start gap-2 font-semibold text-ink sm:items-center">
+            <GhostFaceIcon className="mt-0.5 h-6 w-6 shrink-0 text-blue sm:mt-0" />
+            <span className="min-w-0">
+              Press the button. Learn a fact. Regret nothing.
+            </span>
           </p>
           <motion.p
             key={factIndex}
@@ -145,9 +149,10 @@ export default function About() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
-          className="font-hand mt-6 flex items-center gap-2 text-lg text-ink-soft/70"
+          className="font-hand mt-6 flex items-start gap-2 text-lg text-ink-soft/70 sm:items-center"
         >
-          <MoonIcon className="h-5 w-5" /> written at 1am, unedited, as intended
+          <MoonIcon className="mt-1 h-5 w-5 shrink-0 sm:mt-0" />
+          <span className="min-w-0">written at 1am, unedited, as intended</span>
         </motion.p>
       </div>
     </section>

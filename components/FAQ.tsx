@@ -49,11 +49,10 @@ export default function FAQ() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          className="font-display mb-3 flex items-center gap-3 text-4xl font-semibold sm:text-6xl"
+          className="font-display mb-3 flex items-start gap-3 text-3xl font-semibold sm:items-center sm:text-6xl"
         >
-          <GhostFaceIcon className="h-9 w-9 shrink-0 text-blue sm:h-11 sm:w-11" />
-          Frequently Asked
-          <br className="hidden" /> (Personal) Questions
+          <GhostFaceIcon className="mt-1 h-8 w-8 shrink-0 text-blue sm:mt-0 sm:h-11 sm:w-11" />
+          <span className="min-w-0">Frequently Asked (Personal) Questions</span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}

@@ -76,16 +76,16 @@ export default function CallModal({
               </button>
             </div>
 
-            <div className="relative flex-1 overflow-auto bg-white">
+            {/* Desktop / tablet: embed inline, plenty of room for the date + time grid */}
+            <div className="relative hidden flex-1 overflow-auto bg-white sm:block">
               <iframe
                 src={siteConfig.calendarUrl}
                 title="Schedule a call"
-                className="h-full w-full min-w-[640px] border-0"
+                className="h-full w-full border-0"
                 loading="lazy"
               />
             </div>
-
-            <div className="border-t-2 border-dashed border-ink/50 bg-paper-dark/40 px-6 py-3 text-center">
+            <div className="hidden border-t-2 border-dashed border-ink/50 bg-paper-dark/40 px-6 py-3 text-center sm:block">
               <p className="text-xs text-ink-soft">
                 Calendar not loading?{" "}
                 <a
@@ -97,6 +97,28 @@ export default function CallModal({
                   Open it in a new tab ↗
                 </a>
               </p>
+            </div>
+
+            {/* Mobile: Google's own booking page is far more usable full-screen
+                than squeezed into a small iframe, so hand off instead of embedding */}
+            <div className="flex flex-1 flex-col items-center justify-center gap-5 px-8 py-10 text-center sm:hidden">
+              <PhoneIcon className="h-14 w-14 text-red" />
+              <p className="font-display text-xl font-semibold text-ink">
+                Booking works best full-screen on mobile
+              </p>
+              <p className="font-hand max-w-xs text-xl text-ink-soft">
+                tap below and Google Calendar will open its own page, no
+                cramped tiny boxes to squint at
+              </p>
+              <a
+                href={siteConfig.calendarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="hover-wiggle w-full max-w-xs border-2 border-ink bg-red px-6 py-3.5 font-semibold text-paper shadow-[4px_4px_0_var(--ink)] transition"
+              >
+                Open booking page ↗
+              </a>
             </div>
           </motion.div>
         </motion.div>
