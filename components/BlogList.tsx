@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import type { BlogPost } from "@/lib/blog-data";
+import type { BlogPostSummary } from "@/lib/blog";
 
 const PAGE_SIZE = 6;
 const TILTS = [-1, 1, -1.5, 1.5, -1, 1];
 
-export default function BlogList({ posts }: { posts: BlogPost[] }) {
+export default function BlogList({ posts }: { posts: BlogPostSummary[] }) {
   const [activeTag, setActiveTag] = useState<string>("All");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 

@@ -1,0 +1,57 @@
+export const metadata = {
+  title: "Microservices: Distributed Spaghetti, Organized",
+  date: "2026-06-01",
+  tags: ["Microservices", "System Design"],
+  summary:
+    "Splitting a monolith into services doesn't remove complexity, it just moves it into the network — here's what actually made ours manageable.",
+};
+
+Every microservices talk starts the same way: "the monolith got too big, so we split it up." What nobody puts on the slide is that you haven't removed complexity, you've relocated it — from function calls to network calls, from a single deploy to a dozen, from one log file to a scavenger hunt.
+
+The thing that actually made our system manageable wasn't a clever framework, it was three boring decisions made early and enforced everywhere.
+
+## 1. Every service owns its data, and nothing else touches it directly
+
+No service reaches into another service's database. Ever. Not for a "quick join," not for a read-only report, not for anything. If you need data another service owns, you ask that service for it — over its API, or via an event it published.
+
+This is the rule everyone agrees to and the first one people quietly break under deadline pressure. It's worth the friction. The moment two services share a table, you no longer have two services — you have one service that happens to deploy twice, and every schema change becomes a coordination problem.
+
+## 2. Every request carries a correlation ID, end to end
+
+Generate one ID at the edge (the API gateway, or the first service that receives the request) and thread it through every downstream call and every log line.
+
+```go
+func WithCorrelationID(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		id := r.Header.Get("X-Correlation-ID")
+		if id == "" {
+			id = uuid.NewString()
+		}
+		ctx := context.WithValue(r.Context(), correlationIDKey, id)
+		w.Header().Set("X-Correlation-ID", id)
+		next.ServeHTTP(w, r.WithContext(ctx))
+	})
+}
+```
+
+Without this, debugging a slow checkout means grepping five services' logs by eye, trying to match timestamps. With it, you grep one ID and get the entire request's path across every hop.
+
+## 3. Every health check means something
+
+`/health` returning `200 OK` because the process is running is not a health check, it's a heartbeat. A real health check verifies the thing the service is actually responsible for:
+
+- Can it reach its database?
+- Can it reach the queue it publishes to?
+- Is its cache connection alive?
+
+> A service that "looks up" but can't do its job is worse than one that's honestly down — the honestly-down one gets routed around.
+
+## The pattern to watch for
+
+| Symptom | Usually means |
+| --- | --- |
+| Incidents take longer to diagnose than the monolith ever did | No correlation IDs, or logs aren't structured |
+| Two teams get paged for one outage | Service boundaries don't match data ownership |
+| "Just restart it" fixes things nobody understands | Health checks are checking the wrong thing |
+
+If you're about to split a monolith, do the boring plumbing first — logging, tracing, health checks — before you touch the architecture diagram. The diagram is the fun part. The plumbing is the part that saves you at 2am.

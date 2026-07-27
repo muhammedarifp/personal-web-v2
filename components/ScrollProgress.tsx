@@ -1,14 +1,21 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function ScrollProgress() {
+  const pathname = usePathname();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,
     damping: 30,
     restDelta: 0.001,
   });
+
+  // Individual blog posts render their own article-scoped ReadingProgress
+  // bar instead — showing both would double up at the same position.
+  const isBlogPost = /^\/blog\/.+/.test(pathname);
+  if (isBlogPost) return null;
 
   return (
     <motion.div

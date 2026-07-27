@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { blogPosts } from "@/lib/blog-data";
+import { getAllPosts } from "@/lib/blog";
 import Subscribe from "@/components/Subscribe";
 import BlogList from "@/components/BlogList";
 import { StarDoodle } from "@/components/icons";
@@ -9,7 +9,9 @@ export const metadata: Metadata = {
   description: "Write-ups on Go, system design, microservices, and whatever else broke recently.",
 };
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage() {
+  const posts = await getAllPosts();
+
   return (
     <section className="relative mx-auto max-w-3xl px-6 pb-24 pt-32 sm:px-10 sm:pt-36">
       <p className="font-hand mb-2 flex items-center gap-2 text-xl text-ink-soft">
@@ -30,7 +32,7 @@ export default function BlogIndexPage() {
       </div>
 
       <div className="mt-12">
-        <BlogList posts={blogPosts} />
+        <BlogList posts={posts} />
       </div>
     </section>
   );
