@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/site-config";
 import CallModal from "./CallModal";
 import { MailIcon, PhoneIcon, LinkedinIcon } from "./icons";
+import { Squiggle } from "./Doodles";
 
 export default function Contact() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -18,7 +19,11 @@ export default function Contact() {
           viewport={{ once: true, margin: "-100px" }}
           className="font-display text-4xl font-semibold sm:text-6xl"
         >
-          Let&apos;s make something
+          Let&apos;s make{" "}
+          <span className="squiggle-underline text-red">
+            something
+            <Squiggle className="text-red" />
+          </span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -43,7 +48,13 @@ export default function Contact() {
             rel="noopener noreferrer"
             className="paper-card group flex -rotate-1 flex-col items-center gap-3 p-8 transition hover:rotate-0 hover:-translate-y-1"
           >
-            <LinkedinIcon className="h-10 w-10 text-blue transition group-hover:scale-110" />
+            <motion.span
+              animate={{ y: [0, -5, 0] }}
+              transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut" }}
+              className="inline-block text-blue transition group-hover:scale-110"
+            >
+              <LinkedinIcon className="h-10 w-10" />
+            </motion.span>
             <span className="font-display text-lg font-semibold text-ink">
               LinkedIn
             </span>
@@ -54,7 +65,13 @@ export default function Contact() {
             href={`mailto:${siteConfig.email}`}
             className="paper-card group flex rotate-1 flex-col items-center gap-3 p-8 transition hover:rotate-0 hover:-translate-y-1"
           >
-            <MailIcon className="h-10 w-10 text-green transition group-hover:scale-110" />
+            <motion.span
+              animate={{ y: [0, -5, 0] }}
+              transition={{ repeat: Infinity, duration: 3, delay: 0.2, ease: "easeInOut" }}
+              className="inline-block text-green transition group-hover:scale-110"
+            >
+              <MailIcon className="h-10 w-10" />
+            </motion.span>
             <span className="font-display text-lg font-semibold text-ink">
               Email
             </span>
@@ -67,7 +84,13 @@ export default function Contact() {
             onClick={() => setModalOpen(true)}
             className="paper-card group flex -rotate-1 flex-col items-center gap-3 p-8 transition hover:rotate-0 hover:-translate-y-1"
           >
-            <PhoneIcon className="h-10 w-10 text-red transition group-hover:scale-110" />
+            <motion.span
+              animate={{ rotate: [0, -12, 12, 0] }}
+              transition={{ repeat: Infinity, duration: 2.2, delay: 0.4, ease: "easeInOut" }}
+              className="inline-block text-red transition group-hover:scale-110"
+            >
+              <PhoneIcon className="h-10 w-10" />
+            </motion.span>
             <span className="font-display text-lg font-semibold text-ink">
               Call me
             </span>

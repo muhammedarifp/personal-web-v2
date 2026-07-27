@@ -5,6 +5,8 @@ import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
 import KonamiEasterEgg from "@/components/KonamiEasterEgg";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { siteConfig } from "@/lib/site-config";
 
 const fraunces = Fraunces({
@@ -44,7 +46,11 @@ export default function RootLayout({
         <ScrollProgress />
         <CustomCursor />
         <KonamiEasterEgg />
-        <SmoothScroll>{children}</SmoothScroll>
+        <Navbar />
+        <SmoothScroll>
+          <main className="flex flex-1 flex-col">{children}</main>
+        </SmoothScroll>
+        <Footer />
       </body>
     </html>
   );

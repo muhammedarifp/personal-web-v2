@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/site-config";
 import { ArrowSquiggleIcon, StarDoodle } from "./icons";
-import { Tape, PushPin } from "./Doodles";
+import { Tape, PushPin, Squiggle } from "./Doodles";
 import CVButton from "./CVButton";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
@@ -32,7 +32,12 @@ export default function Hero() {
           transition={{ delay: 0.15, type: "spring", bounce: 0.3 }}
           className="font-display text-6xl font-semibold leading-[1.05] tracking-tight sm:text-7xl"
         >
-          I&apos;m {siteConfig.shortName}.
+          I&apos;m{" "}
+          <span className="squiggle-underline text-red">
+            {siteConfig.shortName}
+            <Squiggle className="text-red" />
+          </span>
+          .
         </motion.h1>
 
         <motion.p
@@ -86,14 +91,14 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.9, rotate: 3 }}
         animate={{ opacity: 1, scale: 1, rotate: 2 }}
         transition={{ delay: 0.25, type: "spring", bounce: 0.35 }}
-        className="relative mx-auto aspect-square w-full max-w-md border-[3px] border-ink bg-paper-dark/60 shadow-[8px_8px_0_var(--ink)]"
+        className="relative mx-auto aspect-square w-full max-w-md overflow-hidden border-[3px] border-ink bg-ink shadow-[8px_8px_0_var(--ink)]"
       >
         <Tape className="left-4 -top-3" rotate={-8} />
         <Tape className="right-6 -top-3" rotate={6} />
         <PushPin className="-left-2 -top-2" />
         <HeroScene />
         <p className="font-hand absolute -bottom-7 right-2 rotate-[-2deg] text-lg text-ink-soft">
-          (yes, I made these bounce around)
+          (books, atoms, and bad ideas, orbiting — poke the bulb)
         </p>
       </motion.div>
     </section>

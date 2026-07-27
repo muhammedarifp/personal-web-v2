@@ -6,12 +6,12 @@ import { DiceIcon, TargetIcon, MoonIcon, GhostFaceIcon } from "./icons";
 import { CircleScribble } from "./Doodles";
 
 const STATS = [
-  { label: "Coffee Dependency", value: 97 },
-  { label: "Debugging Powers", value: 88 },
-  { label: "Google-Fu", value: 95 },
-  { label: "Sleep Schedule", value: 14 },
-  { label: "Centering a Div", value: 100 },
-  { label: "Patience for Merge Conflicts", value: 22 },
+  { label: "Coffee Dependency", value: 97, accent: "var(--red)" },
+  { label: "Debugging Powers", value: 88, accent: "var(--blue)" },
+  { label: "Google-Fu", value: 95, accent: "var(--green)" },
+  { label: "Sleep Schedule", value: 14, accent: "var(--yellow)" },
+  { label: "Centering a Div", value: 100, accent: "var(--red)" },
+  { label: "Patience for Merge Conflicts", value: 22, accent: "var(--blue)" },
 ];
 
 const FUN_FACTS = [
@@ -38,9 +38,15 @@ export default function About() {
           className="font-display mb-6 text-4xl font-semibold sm:text-6xl"
         >
           About me{" "}
-          <CircleScribble className="font-hand text-red">
-            (allegedly)
-          </CircleScribble>
+          <motion.span
+            animate={{ rotate: [0, -2, 2, 0] }}
+            transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
+            className="inline-block"
+          >
+            <CircleScribble className="font-hand text-red">
+              (allegedly)
+            </CircleScribble>
+          </motion.span>
         </motion.h2>
 
         <motion.p
@@ -77,7 +83,13 @@ export default function About() {
           className="paper-card mt-12 -rotate-1 p-6 sm:p-8"
         >
           <p className="font-hand mb-6 flex items-start gap-2 text-xl text-ink sm:items-center sm:text-2xl">
-            <TargetIcon className="mt-1 h-6 w-6 shrink-0 text-red sm:mt-0" />
+            <motion.span
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
+              className="mt-1 inline-block shrink-0 text-red sm:mt-0"
+            >
+              <TargetIcon className="h-6 w-6" />
+            </motion.span>
             <span className="min-w-0">
               Character stat sheet — Level: Perpetually Debugging
             </span>
@@ -87,7 +99,9 @@ export default function About() {
               <div key={stat.label}>
                 <div className="mb-1.5 flex items-center justify-between text-sm font-semibold text-ink-soft">
                   <span>{stat.label}</span>
-                  <span className="font-hand text-lg text-red">{stat.value}%</span>
+                  <span className="font-hand text-lg" style={{ color: stat.accent }}>
+                    {stat.value}%
+                  </span>
                 </div>
                 <div className="h-3.5 w-full border-2 border-ink bg-paper-dark/50">
                   <motion.div
@@ -95,10 +109,9 @@ export default function About() {
                     whileInView={{ width: `${stat.value}%` }}
                     viewport={{ once: true }}
                     transition={{ duration: 1, delay: 0.1 * i, ease: "easeOut" }}
-                    className="h-full bg-ink"
+                    className="h-full"
                     style={{
-                      backgroundImage:
-                        "repeating-linear-gradient(45deg, var(--ink) 0 6px, var(--yellow) 6px 12px)",
+                      backgroundImage: `repeating-linear-gradient(45deg, var(--ink) 0 6px, ${stat.accent} 6px 12px)`,
                     }}
                   />
                 </div>
@@ -116,7 +129,13 @@ export default function About() {
           className="mt-10 flex flex-col items-start gap-4 border-2 border-dashed border-ink/50 p-6 sm:p-8"
         >
           <p className="flex items-start gap-2 font-semibold text-ink sm:items-center">
-            <GhostFaceIcon className="mt-0.5 h-6 w-6 shrink-0 text-blue sm:mt-0" />
+            <motion.span
+              animate={{ rotate: [0, -8, 8, 0] }}
+              transition={{ repeat: Infinity, duration: 2.4, ease: "easeInOut" }}
+              className="mt-0.5 inline-block shrink-0 text-blue sm:mt-0"
+            >
+              <GhostFaceIcon className="h-6 w-6" />
+            </motion.span>
             <span className="min-w-0">
               Press the button. Learn a fact. Regret nothing.
             </span>
@@ -129,7 +148,9 @@ export default function About() {
           >
             {FUN_FACTS[factIndex]}
           </motion.p>
-          <button
+          <motion.button
+            animate={{ y: [0, -3, 0] }}
+            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
             onClick={() =>
               setFactIndex(
                 (i) =>
@@ -141,7 +162,7 @@ export default function About() {
           >
             <DiceIcon className="h-5 w-5" />
             Give me another
-          </button>
+          </motion.button>
         </motion.div>
 
         <motion.p
@@ -151,7 +172,13 @@ export default function About() {
           transition={{ delay: 0.4 }}
           className="font-hand mt-6 flex items-start gap-2 text-lg text-ink-soft/70 sm:items-center"
         >
-          <MoonIcon className="mt-1 h-5 w-5 shrink-0 sm:mt-0" />
+          <motion.span
+            animate={{ opacity: [0.5, 1, 0.5] }}
+            transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
+            className="mt-1 inline-block shrink-0 sm:mt-0"
+          >
+            <MoonIcon className="h-5 w-5" />
+          </motion.span>
           <span className="min-w-0">written at 1am, unedited, as intended</span>
         </motion.p>
       </div>

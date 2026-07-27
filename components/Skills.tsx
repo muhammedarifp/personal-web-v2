@@ -38,6 +38,7 @@ const ICONS = [
   StarDoodle,
 ];
 const TILTS = [-2, 1.5, -1, 2, -1.5, 1, -2, 1.5, -1.5, 1, -2, 2];
+const ACCENTS = ["text-red", "text-blue", "text-green", "text-yellow"];
 
 const container = {
   hidden: {},
@@ -83,19 +84,32 @@ export default function Skills() {
           {SKILLS.map((skill, i) => {
             const Icon = ICONS[i % ICONS.length];
             const tilt = TILTS[i % TILTS.length];
+            const accent = ACCENTS[i % ACCENTS.length];
             return (
               <motion.div
                 key={skill.name}
                 variants={item}
                 whileHover={{
-                  rotate: 0,
+                  rotate: [tilt, -tilt, 0],
                   y: -6,
-                  transition: { duration: 0.25 },
+                  scale: 1.04,
+                  transition: { duration: 0.4 },
                 }}
                 style={{ rotate: tilt }}
                 className="paper-card flex flex-col items-center gap-3 p-5 text-center"
               >
-                <Icon className="h-9 w-9 text-red" />
+                <motion.span
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 2.6 + (i % 3) * 0.4,
+                    delay: i * 0.12,
+                    ease: "easeInOut",
+                  }}
+                  className={`inline-block ${accent}`}
+                >
+                  <Icon className="h-9 w-9" />
+                </motion.span>
                 <span className="text-sm font-semibold text-ink">
                   {skill.name}
                 </span>
