@@ -1,23 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { slugify } from "./slugify";
+import type { BlogMetadata, BlogPostSummary, Heading } from "./blog-types";
+
+export type { BlogMetadata, BlogPostSummary, Heading } from "./blog-types";
+export { LEVEL_STYLES } from "./blog-types";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
-
-// Each content/blog/*.mdx file exports this shape as `metadata`.
-export type BlogMetadata = {
-  title: string;
-  date: string; // ISO date, e.g. "2026-06-01"
-  tags: string[];
-  summary: string;
-};
-
-export type BlogPostSummary = BlogMetadata & {
-  slug: string;
-  readTime: string;
-};
-
-export type Heading = { id: string; text: string; level: 2 | 3 };
 
 export function listSlugs(): string[] {
   return fs

@@ -70,4 +70,16 @@ export const cheatsheetSections: CheatsheetSection[] = [
       { term: "Big-O gut check", note: "if input size is ~10^5 or more, anything above O(n log n) is probably going to time out — that constraint alone rules out a lot of brute-force options fast." },
     ],
   },
+  {
+    title: "Options Trading",
+    items: [
+      { term: "Delta", note: "your directional exposure, and a rough proxy for probability of finishing in-the-money — a 0.30 delta option is roughly a 30% chance of expiring ITM." },
+      { term: "Theta", note: "time decay, and it's not linear — it accelerates hard in the final 30-45 days to expiration. Sellers want that; buyers are fighting it every single day." },
+      { term: "Vega / IV crush", note: "options are priced on implied volatility, not just the stock price. Even a correct directional call can lose value if IV collapses after an event like earnings — 'right on direction, wrong on IV' is a very expensive lesson." },
+      { term: "Covered call vs cash-secured put", note: "both are the same risk profile with different entry points — pick based on whether you'd rather already own the stock or be waiting to." },
+      { term: "Iron condor", note: "a defined-risk, range-bound premium-selling strategy — sell a call spread and a put spread around the current price. Works when the stock goes nowhere, which is most of the time." },
+      { term: "Position sizing", note: "risk a fixed, small percentage of account equity per trade, not a fixed number of contracts — position size should shrink as volatility (and therefore risk per contract) rises." },
+      { term: "Assignment risk", note: "short ITM options can be assigned early, especially calls right before an ex-dividend date — know your assignment risk before you're surprised by it Monday morning." },
+    ],
+  },
 ];

@@ -30,13 +30,12 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-5xl items-center justify-between border-b-[2.5px] border-ink/80 bg-paper/90 px-1 py-2.5 backdrop-blur">
         <Link href="/" className="flex items-center gap-1 font-hand text-2xl font-bold text-ink">
           {siteConfig.shortName}
-          <motion.span
-            animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
-            className="inline-block text-red"
+          <span
+            style={{ "--dur": "6s" } as React.CSSProperties}
+            className="animate-spin-loop inline-block text-red"
           >
             <StarDoodle className="h-4 w-4" />
-          </motion.span>
+          </span>
         </Link>
 
         <div className="hidden items-center gap-6 sm:flex">
@@ -51,9 +50,9 @@ export default function Navbar() {
               </Link>
             </motion.div>
           ))}
-          <motion.div
-            animate={{ y: [0, -3, 0] }}
-            transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+          <div
+            style={{ "--dur": "2.2s", "--amt": "-3px" } as React.CSSProperties}
+            className="animate-bob-loop"
           >
             <Link
               href="/#contact"
@@ -61,7 +60,7 @@ export default function Navbar() {
             >
               Say Hi
             </Link>
-          </motion.div>
+          </div>
         </div>
 
         <motion.button

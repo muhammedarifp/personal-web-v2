@@ -35,8 +35,9 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(35, 32, 22, 0.12) 1px, transparent 0);
-  background-size: 22px 22px;
+    radial-gradient(circle at 1px 1px, rgba(35, 32, 22, 0.12) 1px, transparent 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke='%23232016' stroke-width='1.4' stroke-linecap='round' opacity='0.09'%3E%3Cpath d='M34 40l4 10 10 2-8 7 2 10-9-6-9 6 2-10-8-7 10-2z'/%3E%3Cpath d='M140 60c8-6 16-6 24 0s16 6 24 0'/%3E%3Cpath d='M92 168l14 14M106 168l-14 14'/%3E%3Ccircle cx='196' cy='196' r='5.5'/%3E%3Cpath d='M22 196h11M27.5 190.5v11'/%3E%3Cpath d='M180 20c6 8 6 16 0 24'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 22px 22px, 240px 240px;
 }
 
 /* subtle paper grain */
@@ -141,6 +142,76 @@ body::before {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Decorative "always on" loops, driven by CSS/compositor instead of a
+   framer-motion instance per element — same look, far cheaper when there
+   are a dozen+ of these running at once (skill cards, icons, etc). Tune
+   per-use via the --dur / --delay / --amt custom properties. */
+@keyframes spin-loop {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-loop {
+  animation: spin-loop var(--dur, 5s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes bob-loop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(var(--amt, -5px));
+  }
+}
+.animate-bob-loop {
+  animation: bob-loop var(--dur, 2.6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes wiggle-loop {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(var(--amt, -10deg));
+  }
+  75% {
+    transform: rotate(calc(var(--amt, -10deg) * -1));
+  }
+}
+.animate-wiggle-loop {
+  animation: wiggle-loop var(--dur, 2.2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes twinkle-loop {
+  0%,
+  100% {
+    opacity: var(--min, 0.5);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.animate-twinkle-loop {
+  animation: twinkle-loop var(--dur, 2.5s) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-loop,
+  .animate-bob-loop,
+  .animate-wiggle-loop,
+  .animate-twinkle-loop,
+  .animate-float,
+  .animate-marquee,
+  .hover-wiggle:hover {
+    animation: none;
+  }
 }
 
 /* sticky note / index card */

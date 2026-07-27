@@ -48,13 +48,12 @@ export default function Contact() {
             rel="noopener noreferrer"
             className="paper-card group flex -rotate-1 flex-col items-center gap-3 p-8 transition hover:rotate-0 hover:-translate-y-1"
           >
-            <motion.span
-              animate={{ y: [0, -5, 0] }}
-              transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut" }}
-              className="inline-block text-blue transition group-hover:scale-110"
+            <span
+              style={{ "--dur": "2.6s", "--amt": "-5px" } as React.CSSProperties}
+              className="animate-bob-loop inline-block text-blue transition group-hover:scale-110"
             >
               <LinkedinIcon className="h-10 w-10" />
-            </motion.span>
+            </span>
             <span className="font-display text-lg font-semibold text-ink">
               LinkedIn
             </span>
@@ -65,13 +64,14 @@ export default function Contact() {
             href={`mailto:${siteConfig.email}`}
             className="paper-card group flex rotate-1 flex-col items-center gap-3 p-8 transition hover:rotate-0 hover:-translate-y-1"
           >
-            <motion.span
-              animate={{ y: [0, -5, 0] }}
-              transition={{ repeat: Infinity, duration: 3, delay: 0.2, ease: "easeInOut" }}
-              className="inline-block text-green transition group-hover:scale-110"
+            <span
+              style={
+                { "--dur": "3s", "--delay": "0.2s", "--amt": "-5px" } as React.CSSProperties
+              }
+              className="animate-bob-loop inline-block text-green transition group-hover:scale-110"
             >
               <MailIcon className="h-10 w-10" />
-            </motion.span>
+            </span>
             <span className="font-display text-lg font-semibold text-ink">
               Email
             </span>
@@ -84,13 +84,14 @@ export default function Contact() {
             onClick={() => setModalOpen(true)}
             className="paper-card group flex -rotate-1 flex-col items-center gap-3 p-8 transition hover:rotate-0 hover:-translate-y-1"
           >
-            <motion.span
-              animate={{ rotate: [0, -12, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 2.2, delay: 0.4, ease: "easeInOut" }}
-              className="inline-block text-red transition group-hover:scale-110"
+            <span
+              style={
+                { "--dur": "2.2s", "--delay": "0.4s", "--amt": "-12deg" } as React.CSSProperties
+              }
+              className="animate-wiggle-loop inline-block text-red transition group-hover:scale-110"
             >
               <PhoneIcon className="h-10 w-10" />
-            </motion.span>
+            </span>
             <span className="font-display text-lg font-semibold text-ink">
               Call me
             </span>

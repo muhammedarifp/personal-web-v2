@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import type { BlogPostSummary } from "@/lib/blog";
+import { LEVEL_STYLES, type BlogPostSummary } from "@/lib/blog-types";
 
 const PAGE_SIZE = 6;
 const TILTS = [-1, 1, -1.5, 1.5, -1, 1];
@@ -78,9 +78,20 @@ export default function BlogList({ posts }: { posts: BlogPostSummary[] }) {
               key={post.slug}
               href={`/blog/${post.slug}`}
               style={{ rotate: `${TILTS[i % TILTS.length]}deg` }}
-              className="paper-card block p-6 transition hover:-translate-y-1 hover:rotate-0 sm:p-8"
+              className="paper-card block overflow-hidden transition hover:-translate-y-1 hover:rotate-0"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/blog/${post.slug}/opengraph-image`}
+                alt=""
+                loading="lazy"
+                className="h-28 w-full border-b-2 border-ink object-cover sm:h-36"
+              />
+              <div className="p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                <span className={`px-2 py-0.5 ${LEVEL_STYLES[post.level] ?? "bg-ink text-paper"}`}>
+                  {post.level}
+                </span>
                 <time dateTime={post.date}>
                   {new Date(post.date).toLocaleDateString("en-US", {
                     year: "numeric",
@@ -110,6 +121,7 @@ export default function BlogList({ posts }: { posts: BlogPostSummary[] }) {
               <p className="font-hand mt-4 text-lg text-red">
                 Read the full thing →
               </p>
+              </div>
             </Link>
           ))}
         </div>

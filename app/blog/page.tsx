@@ -4,9 +4,14 @@ import Subscribe from "@/components/Subscribe";
 import BlogList from "@/components/BlogList";
 import { StarDoodle } from "@/components/icons";
 
+const description =
+  "Write-ups on Go, system design, microservices, and whatever else broke recently.";
+
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Write-ups on Go, system design, microservices, and whatever else broke recently.",
+  description,
+  openGraph: { title: "Blog", description },
+  twitter: { card: "summary_large_image", title: "Blog", description },
 };
 
 export default async function BlogIndexPage() {

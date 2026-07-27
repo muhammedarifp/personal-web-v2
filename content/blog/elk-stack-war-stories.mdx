@@ -1,57 +1,45 @@
 export const metadata = {
-  title: "ELK Stack: War Stories From Actually Using It",
+  title: "Why My Logs Used to Be Useless (And What I Changed)",
   date: "2026-05-10",
-  tags: ["ELK", "Observability"],
+  tags: ["Logging", "Beginner Lessons"],
+  level: "Basic",
   summary:
-    "Setting up Elasticsearch, Logstash, and Kibana is the easy part. Making the logs actually useful during an incident is the real project.",
+    "For a long time my error logs were just sentences I wrote for myself at 2am. Then one bad night taught me to write them for a stranger instead.",
 };
 
-Everyone sets up an ELK stack the same way: install it, ship some logs, feel very sophisticated, then forget about it until something breaks at 2am and you realize the logs are unstructured strings that are basically un-searchable.
-
-Here are the lessons that actually mattered, in the order we learned them the hard way.
-
-## Structured logging first, dashboards second
-
-The single highest-leverage change we made was enforcing structured logging — JSON, consistent field names — at the application layer, before anything reached Logstash.
-
-Free-text logs are for a human tailing a terminal in real time. Structured logs are for Kibana queries during an actual incident, which is the only time anyone opens Kibana anyway. Compare:
+For the first year or so of writing backend code, my logs looked something like this:
 
 ```text
-[ERROR] 2026-05-10 03:14:02 checkout failed for user 8821 - timeout after 3 retries
+checkout failed for user 8821 - timeout after 3 retries
 ```
 
-against:
+That looks fine, right? It reads like a sentence. A human can understand it. The problem is I only ever thought about the log message from *my* point of view, sitting there watching it scroll past in a terminal. I never thought about what happens when there are a hundred of these lines, from five different parts of the app, all mixed together, and I'm trying to find just the ones about *this specific user's checkout*.
+
+Turns out, a sentence is a nightmare to search through. You end up guessing keywords and hoping.
+
+## The night that changed my mind
+
+We had an outage. Checkouts were failing for some users, not all of them, and nobody could tell me which ones or why. I opened the logs and started scrolling. And scrolling. Every log line was a slightly different sentence, so I couldn't just filter by "checkout" and "user id" — I had to read almost every line by eye, like I was looking for a specific paragraph in a book with no table of contents.
+
+It took way longer than it should have. And the fix, once I found it, was small. The lesson stuck with me a lot longer than the bug did.
+
+## What I do differently now
+
+Instead of writing my logs as sentences, I write them as a small list of facts — almost like a form you fill out. In plain terms, instead of describing what happened in a full sentence, I just record: what happened, who it happened to, and when.
 
 ```json
 {
-  "level": "error",
-  "ts": "2026-05-10T03:14:02Z",
-  "service": "checkout",
-  "user_id": 8821,
   "event": "payment_timeout",
+  "user_id": 8821,
   "retries": 3,
-  "correlation_id": "a91f...b02c"
+  "time": "2026-05-10T03:14:02Z"
 }
 ```
 
-The second one is filterable by `service`, `event`, and `user_id` independently. The first one is a string you have to `grep` and hope your regex is right.
+It looks a little colder than a sentence, sure. But now I can actually search for it. "Show me every `payment_timeout` for user 8821" is a real question I can ask, instead of a hope that my search words happen to match someone's sentence from three months ago.
 
-## Index lifecycle management is not optional
+## The other thing nobody tells you
 
-We let indices grow unmanaged for months, then wondered why Elasticsearch started throwing disk-watermark errors — during, of course, an incident. An unbounded index isn't a cost problem you can defer, it's a stability problem waiting for the worst possible moment to surface.
+Logs pile up. If you never clean them out, they just keep growing until one day your server runs out of space to store them — usually at the worst possible time, because that's how these things go. I learned this the hard way too: set a limit on how long you keep old logs *before* you need one, not after.
 
-Set this up on day one:
-
-- A rollover policy (by size or age, whichever hits first)
-- A retention/delete policy for anything past your actual compliance/debugging window
-- Alerting on disk watermark thresholds, not just disk usage
-
-## High-cardinality fields will quietly wreck you
-
-Indexing something like a raw user ID or a full timestamp as a `keyword` field at high cardinality bloats the index and slows every aggregation that touches it. If you don't need to aggregate on a field, consider whether it needs to be indexed at all versus just stored.
-
-## Save your incident queries before the incident
-
-The worst time to learn KQL syntax is during an outage, three people watching over your shoulder. Save your common queries — errors by service, latency percentiles, the specific query that found last quarter's bug — as saved searches *now*, while it's calm.
-
-> The dashboard you build during a postmortem is the dashboard you needed during the incident. Build it anyway — for next time.
+That's really it. Two small habits — write facts, not sentences, and don't let them pile up forever — and debugging went from "read everything and hope" to "ask a direct question and get an answer." Nothing fancy, just a different way of thinking about who's going to read this line of text at 2am someday: not you, a tired stranger. Write it for them.

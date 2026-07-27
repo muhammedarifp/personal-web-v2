@@ -130,6 +130,20 @@ export function DocumentIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function CandlestickIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M8 9v4M8 19v5" />
+      <rect x="5" y="13" width="6" height="6" rx="0.6" />
+      <path d="M16 5v3M16 16v5" />
+      <rect x="13" y="8" width="6" height="8" rx="0.6" />
+      <path d="M24 12v3M24 21v4" />
+      <rect x="21" y="15" width="6" height="6" rx="0.6" />
+      <path d="M4 24c4-.5 7-3 9-7s5-8 10-8.5" />
+    </svg>
+  );
+}
+
 export function GhostFaceIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>

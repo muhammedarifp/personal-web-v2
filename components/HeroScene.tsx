@@ -160,6 +160,40 @@ function Lightbulb({ sparked }: { sparked: boolean }) {
   );
 }
 
+// A tiny candlestick chart — for the trading habit.
+function CandlestickChart() {
+  const group = useRef<THREE.Group>(null);
+  useFrame((state) => {
+    if (group.current) {
+      group.current.rotation.y = Math.sin(state.clock.getElapsedTime() * 0.6) * 0.3;
+    }
+  });
+
+  const candles = [
+    { x: -0.32, h: 0.42, y: 0.06, color: "#4f6b3a" },
+    { x: 0, h: 0.26, y: -0.08, color: "#c1401f" },
+    { x: 0.32, h: 0.55, y: 0.14, color: "#4f6b3a" },
+  ];
+
+  return (
+    <group ref={group} scale={0.42}>
+      {candles.map((candle, i) => (
+        <group key={i} position={[candle.x, 0, 0]}>
+          <mesh position={[0, candle.y, 0]}>
+            <boxGeometry args={[0.16, candle.h, 0.16]} />
+            <meshStandardMaterial color={candle.color} flatShading roughness={1} />
+            <Edges color={OUTLINE} />
+          </mesh>
+          <mesh position={[0, candle.y, 0]}>
+            <cylinderGeometry args={[0.02, 0.02, candle.h + 0.3, 6]} />
+            <meshStandardMaterial color={OUTLINE} roughness={1} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
 function BulbOrbiter(props: Omit<React.ComponentProps<typeof Orbiter>, "children">) {
   const [sparked, setSparked] = useState(false);
 
@@ -245,6 +279,9 @@ export default function HeroScene() {
               <AtomIcon />
             </Orbiter>
             <BulbOrbiter radius={1.05} speed={0.58} phase={4.2} tilt={0.65} trailColor="#e8b93d" />
+            <Orbiter radius={1.45} speed={0.36} phase={5.5} tilt={-0.55} trailColor="#2b5b73">
+              <CandlestickChart />
+            </Orbiter>
           </TumbleGroup>
         </PointerRig>
 

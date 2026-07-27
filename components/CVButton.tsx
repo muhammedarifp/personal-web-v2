@@ -21,13 +21,12 @@ export default function CVButton() {
         onClick={() => setOpen(true)}
         className="flex items-center gap-2 border-2 border-ink bg-paper px-7 py-3 font-semibold text-ink transition hover:-translate-y-0.5"
       >
-        <motion.span
-          animate={{ rotate: [0, -10, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2.4, ease: "easeInOut" }}
-          className="inline-block text-blue"
+        <span
+          style={{ "--dur": "2.4s", "--amt": "-10deg" } as React.CSSProperties}
+          className="animate-wiggle-loop inline-block text-blue"
         >
           <DocumentIcon className="h-5 w-5" />
-        </motion.span>
+        </span>
         Download CV
       </button>
 
@@ -48,13 +47,12 @@ export default function CVButton() {
               onClick={(e) => e.stopPropagation()}
               className="paper-card relative max-w-sm p-7 text-center"
             >
-              <motion.span
-                animate={{ rotate: [0, -12, 12, 0] }}
-                transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-                className="mx-auto mb-3 inline-block text-blue"
+              <span
+                style={{ "--dur": "2.2s", "--amt": "-12deg" } as React.CSSProperties}
+                className="animate-wiggle-loop mx-auto mb-3 inline-block text-blue"
               >
                 <DocumentIcon className="h-10 w-10" />
-              </motion.span>
+              </span>
               <p className="font-display text-xl font-semibold text-ink">
                 Plot twist: there&apos;s{" "}
                 <span className="squiggle-underline text-red">
@@ -72,14 +70,13 @@ export default function CVButton() {
                 Still want to talk? The contact section below doesn&apos;t
                 bite. Recruiters, feel free to bookmark me for later though.
               </p>
-              <motion.button
-                animate={{ y: [0, -3, 0] }}
-                transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+              <button
+                style={{ "--dur": "2s", "--amt": "-3px" } as React.CSSProperties}
                 onClick={() => setOpen(false)}
-                className="hover-wiggle mt-5 border-2 border-ink bg-yellow px-6 py-2 font-semibold text-ink shadow-[3px_3px_0_var(--ink)] transition hover:-translate-y-0.5"
+                className="hover-wiggle animate-bob-loop mt-5 border-2 border-ink bg-yellow px-6 py-2 font-semibold text-ink shadow-[3px_3px_0_var(--ink)] transition hover:-translate-y-0.5"
               >
                 Fair enough
-              </motion.button>
+              </button>
             </motion.div>
           </motion.div>
         )}

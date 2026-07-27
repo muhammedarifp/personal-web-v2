@@ -1,57 +1,32 @@
 export const metadata = {
-  title: "Microservices: Distributed Spaghetti, Organized",
+  title: "What I Learned From Splitting One Big App Into Smaller Ones",
   date: "2026-06-01",
-  tags: ["Microservices", "System Design"],
+  tags: ["Backend", "Lessons Learned"],
+  level: "Intermediate",
   summary:
-    "Splitting a monolith into services doesn't remove complexity, it just moves it into the network — here's what actually made ours manageable.",
+    "Breaking a big app into smaller services didn't make our problems disappear. It just changed what kind of problems we had.",
 };
 
-Every microservices talk starts the same way: "the monolith got too big, so we split it up." What nobody puts on the slide is that you haven't removed complexity, you've relocated it — from function calls to network calls, from a single deploy to a dozen, from one log file to a scavenger hunt.
+A while back, our app had grown into one large program that did everything — orders, payments, user accounts, all of it, living in one codebase. Every time someone touched the payments part, they risked breaking something in the orders part by accident. Deploys got scary. So we did what a lot of teams do at that point: we split it into smaller, separate services that each did one job and talked to each other over the network.
 
-The thing that actually made our system manageable wasn't a clever framework, it was three boring decisions made early and enforced everywhere.
+I want to be honest about something, because most articles about this topic aren't: splitting the app didn't remove our problems. It just moved them somewhere else, and introduced a few new ones we hadn't planned for.
 
-## 1. Every service owns its data, and nothing else touches it directly
+## The problem doesn't disappear, it relocates
 
-No service reaches into another service's database. Ever. Not for a "quick join," not for a read-only report, not for anything. If you need data another service owns, you ask that service for it — over its API, or via an event it published.
+Before the split, if the orders code needed something from the payments code, it was just a function call — instant, and either it worked or it threw an error you could see immediately.
 
-This is the rule everyone agrees to and the first one people quietly break under deadline pressure. It's worth the friction. The moment two services share a table, you no longer have two services — you have one service that happens to deploy twice, and every schema change becomes a coordination problem.
+After the split, that same request has to travel across the network to a different service, wait for a response, and handle the case where that other service is slow, or down, or half-working. We didn't get rid of complexity. We traded "one big confusing codebase" for "several smaller codebases plus a bunch of new ways for them to fail while talking to each other."
 
-## 2. Every request carries a correlation ID, end to end
+That's not a reason to avoid splitting things up — sometimes it's genuinely the right call. It's just a reason to go in with your eyes open.
 
-Generate one ID at the edge (the API gateway, or the first service that receives the request) and thread it through every downstream call and every log line.
+## Three things that actually helped
 
-```go
-func WithCorrelationID(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		id := r.Header.Get("X-Correlation-ID")
-		if id == "" {
-			id = uuid.NewString()
-		}
-		ctx := context.WithValue(r.Context(), correlationIDKey, id)
-		w.Header().Set("X-Correlation-ID", id)
-		next.ServeHTTP(w, r.WithContext(ctx))
-	})
-}
-```
+**1. Each service keeps its own data, no exceptions.** Early on, someone on the team had the orders service read directly from the payments database, just for one quick report. It seemed harmless. Three months later, changing anything in the payments database meant checking whether it would quietly break that one report nobody remembered existed. Now the rule is simple: if you need data from another service, you ask that service for it — you don't go looking in its storage yourself.
 
-Without this, debugging a slow checkout means grepping five services' logs by eye, trying to match timestamps. With it, you grep one ID and get the entire request's path across every hop.
+**2. Every request gets a tracking number.** When a request comes in, we now attach a unique ID to it right at the start, and that same ID gets passed along to every service it touches and printed in every log line. Before we did this, debugging a slow checkout meant opening logs from five different services and trying to line them up by guessing the timestamps. Now I just search for one ID and see the whole story, in order, across every service it passed through.
 
-## 3. Every health check means something
+**3. "Is it healthy?" needs to mean something.** We used to have each service report "I'm fine!" as long as the program was running at all — even if it couldn't actually reach its database. That's like a person saying they're fine while unable to stand up. Now, a service only reports "I'm fine" if it's actually able to do its job, not just if the lights are on.
 
-`/health` returning `200 OK` because the process is running is not a health check, it's a heartbeat. A real health check verifies the thing the service is actually responsible for:
+## If you're about to do this yourself
 
-- Can it reach its database?
-- Can it reach the queue it publishes to?
-- Is its cache connection alive?
-
-> A service that "looks up" but can't do its job is worse than one that's honestly down — the honestly-down one gets routed around.
-
-## The pattern to watch for
-
-| Symptom | Usually means |
-| --- | --- |
-| Incidents take longer to diagnose than the monolith ever did | No correlation IDs, or logs aren't structured |
-| Two teams get paged for one outage | Service boundaries don't match data ownership |
-| "Just restart it" fixes things nobody understands | Health checks are checking the wrong thing |
-
-If you're about to split a monolith, do the boring plumbing first — logging, tracing, health checks — before you touch the architecture diagram. The diagram is the fun part. The plumbing is the part that saves you at 2am.
+My honest suggestion: do the boring stuff first. Get your tracking IDs and your logging sorted out, get your health checks telling the truth, *before* you split anything up. It's tempting to jump straight to drawing the new architecture, because that's the fun part. But the boring plumbing is what actually saves you the night something breaks — and something will break, that's not pessimism, that's just what happens once a single request depends on five things instead of one.

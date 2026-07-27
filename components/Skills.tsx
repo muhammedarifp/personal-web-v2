@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { SVGProps } from "react";
 import {
   CoffeeIcon,
   BugIcon,
@@ -10,9 +11,16 @@ import {
   DiceIcon,
   GhostFaceIcon,
   StarDoodle,
+  CandlestickIcon,
 } from "./icons";
 
-const SKILLS = [
+type Skill = {
+  name: string;
+  note: string;
+  icon?: (props: SVGProps<SVGSVGElement>) => React.JSX.Element;
+};
+
+const SKILLS: Skill[] = [
   { name: "Golang", note: "gopher approved" },
   { name: "Python", note: "readable, allegedly" },
   { name: "Java", note: "verbose but loyal" },
@@ -25,6 +33,9 @@ const SKILLS = [
   { name: "SQL & Databases", note: "JOINs without crying" },
   { name: "Git (mostly force push)", note: "sorry, team" },
   { name: "Debugging in Production", note: "elite, terrifying" },
+  { name: "Options Trading", note: "premium seller at heart", icon: CandlestickIcon },
+  { name: "Technical Analysis", note: "charts don't lie, traders do", icon: CandlestickIcon },
+  { name: "Forex", note: "pips on the side", icon: CandlestickIcon },
 ];
 
 const ICONS = [
@@ -37,7 +48,7 @@ const ICONS = [
   GhostFaceIcon,
   StarDoodle,
 ];
-const TILTS = [-2, 1.5, -1, 2, -1.5, 1, -2, 1.5, -1.5, 1, -2, 2];
+const TILTS = [-2, 1.5, -1, 2, -1.5, 1, -2, 1.5, -1.5, 1, -2, 2, -1.5, 1, -2];
 const ACCENTS = ["text-red", "text-blue", "text-green", "text-yellow"];
 
 const container = {
@@ -54,7 +65,10 @@ const item = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative px-6 py-28 sm:px-10">
+    <section
+      id="skills"
+      className="relative px-6 py-28 [content-visibility:auto] [contain-intrinsic-size:auto_900px] sm:px-10"
+    >
       <div className="mx-auto max-w-5xl">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -82,7 +96,7 @@ export default function Skills() {
           className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4"
         >
           {SKILLS.map((skill, i) => {
-            const Icon = ICONS[i % ICONS.length];
+            const Icon = skill.icon ?? ICONS[i % ICONS.length];
             const tilt = TILTS[i % TILTS.length];
             const accent = ACCENTS[i % ACCENTS.length];
             return (
@@ -98,18 +112,18 @@ export default function Skills() {
                 style={{ rotate: tilt }}
                 className="paper-card flex flex-col items-center gap-3 p-5 text-center"
               >
-                <motion.span
-                  animate={{ y: [0, -5, 0] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 2.6 + (i % 3) * 0.4,
-                    delay: i * 0.12,
-                    ease: "easeInOut",
-                  }}
-                  className={`inline-block ${accent}`}
+                <span
+                  style={
+                    {
+                      "--dur": `${2.6 + (i % 3) * 0.4}s`,
+                      "--delay": `${i * 0.12}s`,
+                      "--amt": "-5px",
+                    } as React.CSSProperties
+                  }
+                  className={`animate-bob-loop inline-block ${accent}`}
                 >
                   <Icon className="h-9 w-9" />
-                </motion.span>
+                </span>
                 <span className="text-sm font-semibold text-ink">
                   {skill.name}
                 </span>

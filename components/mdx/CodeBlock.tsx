@@ -47,7 +47,7 @@ export default async function CodeBlock({
         <CopyButton code={code} />
       </div>
       <div
-        className="overflow-x-auto text-sm leading-relaxed [&_pre]:!bg-ink [&_pre]:p-4"
+        className="overflow-x-auto bg-ink text-sm leading-relaxed [&_pre]:!bg-ink [&_pre]:p-4"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </div>

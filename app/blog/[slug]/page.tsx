@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listSlugs, getAllPosts, getHeadings } from "@/lib/blog";
+import { listSlugs, getAllPosts, getHeadings, LEVEL_STYLES } from "@/lib/blog";
 import Subscribe from "@/components/Subscribe";
 import ArticleScrollArea from "@/components/blog/ArticleScrollArea";
 import {
@@ -22,7 +22,22 @@ export async function generateMetadata(
   const posts = await getAllPosts();
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
-  return { title: post.title, description: post.summary };
+  return {
+    title: post.title,
+    description: post.summary,
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.summary,
+      publishedTime: post.date,
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.summary,
+    },
+  };
 }
 
 export default async function BlogPostPage(
@@ -50,6 +65,9 @@ export default async function BlogPostPage(
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wide text-ink-soft">
+        <span className={`px-2 py-0.5 ${LEVEL_STYLES[post.level] ?? "bg-ink text-paper"}`}>
+          {post.level}
+        </span>
         <time dateTime={post.date}>
           {new Date(post.date).toLocaleDateString("en-US", {
             year: "numeric",

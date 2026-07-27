@@ -37,13 +37,24 @@ const FAQS = [
     q: "Isn't coding easy, you just type some things?",
     a: "Yes, exactly like how cooking is just 'heating some things'. Please come debug production with me sometime.",
   },
+  {
+    q: "You trade options? So you're rich now?",
+    a: "I'm disciplined, not rich — there's a difference, and my risk management is the only reason I'm still solvent. Ask me about theta decay, not my net worth.",
+  },
+  {
+    q: "Can you give me a stock tip?",
+    a: "I can give you a position-sizing rule and a risk plan. The tip is: I'm not your financial advisor, and neither is anyone else's cousin.",
+  },
 ];
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative px-6 py-28 sm:px-10">
+    <section
+      id="faq"
+      className="relative px-6 py-28 [content-visibility:auto] [contain-intrinsic-size:auto_1200px] sm:px-10"
+    >
       <div className="mx-auto max-w-3xl">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}

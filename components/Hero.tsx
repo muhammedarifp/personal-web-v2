@@ -52,7 +52,11 @@ export default function Hero() {
           <span className="font-hand text-2xl text-red sm:text-3xl">
             Professional Bug Creator
           </span>{" "}
-          who occasionally fixes them too.
+          who occasionally fixes them too. Also an{" "}
+          <span className="font-hand text-2xl text-blue sm:text-3xl">
+            Options Trader
+          </span>{" "}
+          who reads candlesticks better than commit messages.
         </motion.p>
 
         <motion.p
@@ -98,7 +102,7 @@ export default function Hero() {
         <PushPin className="-left-2 -top-2" />
         <HeroScene />
         <p className="font-hand absolute -bottom-7 right-2 rotate-[-2deg] text-lg text-ink-soft">
-          (books, atoms, and bad ideas, orbiting — poke the bulb)
+          (books, atoms, candles, and bad ideas, orbiting — poke the bulb)
         </p>
       </motion.div>
     </section>
